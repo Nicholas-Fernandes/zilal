@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zilal — AI Solar Smart Parking Infrastructure</title>
+<meta name="description" content="Zilal turns Dubai parking lots into revenue-generating urban infrastructure — solar, smart parking, and EV charging on a single asset.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --sand:#FAF8F3;
+    --sand-2:#F1EEE5;
+    --navy:#0B1F2B;
+    --navy-70:rgba(11,31,43,0.7);
+    --navy-45:rgba(11,31,43,0.45);
+    --teal:#0F9B8E;
+    --teal-dark:#0A6E64;
+    --gold:#D4A24C;
+    --sky:#EAF2F1;
+    --line:#DCD5C6;
+    --white:#FFFFFF;
+    --shadow:0 20px 60px -30px rgba(11,31,43,0.35);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Inter',sans-serif;
+    background:var(--sand);
+    color:var(--navy);
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.01ms !important; transition-duration:0.01ms !important;}
+  }
+  h1,h2,h3,.display{
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:600;
+    letter-spacing:-0.02em;
+    color:var(--navy);
+  }
+  a{color:inherit; text-decoration:none;}
+  img,svg{display:block; max-width:100%;}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 32px;}
+  section{padding:120px 0;}
+  @media (max-width:720px){ section{padding:72px 0;} .wrap{padding:0 20px;} }
+
+  .eyebrow{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:12.5px;
+    font-weight:600;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--teal-dark);
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:20px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:22px; height:1px;
+    background:var(--gold);
+  }
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    background:rgba(250,248,243,0.85);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    max-width:1180px; margin:0 auto; padding:18px 32px;
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .brand{
+    display:flex; align-items:center; gap:10px;
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:700; font-size:19px; letter-spacing:0.02em;
+  }
+  .brand .mark{
+    width:26px; height:26px;
+    background:linear-gradient(135deg, var(--teal) 0%, #6ED0A8 100%);
+    border-radius:6px;
+    position:relative;
+  }
+  .brand .mark::after{
+    content:"";
+    position:absolute; inset:6px 6px 6px 11px;
+    background:var(--sand);
+    clip-path:polygon(0 0, 60% 0, 0 100%, 0% 100%);
+  }
+  .navlinks{display:flex; gap:36px; font-size:14.5px; font-weight:500;}
+  .navlinks a{color:var(--navy-70); transition:color .2s;}
+  .navlinks a:hover{color:var(--teal-dark);}
+  .nav-cta{
+    font-size:14px; font-weight:600; padding:10px 20px;
+    background:var(--navy); color:var(--sand); border-radius:100px;
+    transition:background .2s;
+  }
+  .nav-cta:hover{background:var(--teal-dark);}
+  @media (max-width:800px){ .navlinks{display:none;} }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding:168px 0 0 0;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero-grid{
+    display:grid; grid-template-columns:1.1fr 0.9fr; gap:60px; align-items:center;
+    padding-bottom:40px;
+  }
+  @media (max-width:900px){ .hero-grid{grid-template-columns:1fr;} }
+  .hero h1{
+    font-size:clamp(40px, 5.4vw, 66px);
+    line-height:1.04;
+    margin-bottom:26px;
+  }
+  .hero h1 em{
+    font-style:normal;
+    color:var(--teal-dark);
+    position:relative;
+  }
+  .hero p.lede{
+    font-size:18px;
+    color:var(--navy-70);
+    max-width:480px;
+    margin-bottom:36px;
+  }
+  .btn-row{display:flex; gap:14px; flex-wrap:wrap;}
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:15px 26px; border-radius:100px;
+    font-size:14.5px; font-weight:600;
+    transition:transform .2s, box-shadow .2s, background .2s;
+  }
+  .btn-primary{background:var(--teal); color:#fff;}
+  .btn-primary:hover{background:var(--teal-dark); transform:translateY(-2px); box-shadow:var(--shadow);}
+  .btn-ghost{border:1px solid var(--line); color:var(--navy);}
+  .btn-ghost:hover{border-color:var(--navy); transform:translateY(-2px);}
+
+  .hero-stats{
+    display:flex; gap:36px; margin-top:56px; flex-wrap:wrap;
+    padding-top:32px; border-top:1px solid var(--line);
+  }
+  .stat .num{font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:26px; color:var(--navy);}
+  .stat .lbl{font-size:12.5px; color:var(--navy-45); margin-top:4px; letter-spacing:0.02em;}
+
+  /* Signature skyline / shade illustration */
+  .skyline-box{
+    position:relative;
+    background:linear-gradient(180deg, #FFFDF8 0%, var(--sky) 100%);
+    border:1px solid var(--line);
+    border-radius:20px;
+    padding:0;
+    overflow:hidden;
+    box-shadow:var(--shadow);
+  }
+  .skyline-svg{width:100%; height:auto; display:block;}
+  .shade-caption{
+    display:flex; justify-content:space-between; align-items:center;
+    padding:16px 22px; border-top:1px solid var(--line);
+    font-size:12.5px; color:var(--navy-45);
+  }
+  .shade-caption b{color:var(--navy); font-weight:600;}
+
+  /* ---------- PROBLEM ---------- */
+  .problem{background:var(--white); border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+  .problem-grid{display:grid; grid-template-columns:0.9fr 1.1fr; gap:64px;}
+  @media (max-width:900px){ .problem-grid{grid-template-columns:1fr; gap:36px;} }
+  .problem h2{font-size:clamp(28px,3.4vw,40px); margin-bottom:18px; max-width:420px;}
+  .problem-list{list-style:none; display:flex; flex-direction:column; gap:26px;}
+  .problem-list li{
+    display:flex; gap:18px; align-items:flex-start;
+    padding-bottom:26px; border-bottom:1px solid var(--line);
+  }
+  .problem-list li:last-child{border-bottom:none; padding-bottom:0;}
+  .problem-num{
+    font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:14px;
+    color:var(--gold); min-width:28px;
+  }
+  .problem-list h3{font-size:17px; font-weight:600; margin-bottom:6px;}
+  .problem-list p{font-size:14.5px; color:var(--navy-70);}
+
+  /* ---------- SOLUTION ---------- */
+  .solution-head{max-width:640px; margin-bottom:56px;}
+  .solution-head h2{font-size:clamp(28px,3.4vw,40px); margin-bottom:16px;}
+  .solution-head p{font-size:16.5px; color:var(--navy-70);}
+  .cards{display:grid; grid-template-columns:repeat(3,1fr); gap:24px;}
+  @media (max-width:860px){ .cards{grid-template-columns:1fr;} }
+  .card{
+    background:var(--white);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:32px 28px;
+    transition:transform .25s, box-shadow .25s;
+  }
+  .card:hover{transform:translateY(-4px); box-shadow:var(--shadow);}
+  .card .ic{
+    width:44px; height:44px; border-radius:12px;
+    background:var(--sky);
+    display:flex; align-items:center; justify-content:center;
+    margin-bottom:20px;
+  }
+  .card h3{font-size:18px; margin-bottom:10px;}
+  .card p{font-size:14.5px; color:var(--navy-70);}
+
+  /* ---------- LOCKED PANEL ---------- */
+  .locked-wrap{
+    margin-top:28px;
+    background:var(--navy);
+    border-radius:20px;
+    padding:44px 40px;
+    color:var(--sand);
+    display:grid; grid-template-columns:1fr auto; gap:36px; align-items:center;
+    position:relative;
+    overflow:hidden;
+  }
+  @media (max-width:760px){ .locked-wrap{grid-template-columns:1fr;} }
+  .locked-wrap::before{
+    content:"";
+    position:absolute; top:-40%; right:-10%;
+    width:420px; height:420px;
+    background:radial-gradient(circle, rgba(15,155,142,0.28) 0%, transparent 70%);
+  }
+  .locked-tag{
+    display:inline-flex; align-items:center; gap:8px;
+    font-size:11.5px; font-weight:600; letter-spacing:0.14em; text-transform:uppercase;
+    color:var(--gold); margin-bottom:14px;
+  }
+  .locked-wrap h3{color:var(--sand); font-size:22px; margin-bottom:10px; max-width:520px;}
+  .locked-wrap p{color:rgba(250,248,243,0.68); font-size:14.5px; max-width:520px; margin-bottom:0;}
+  .locked-chip-row{display:flex; gap:10px; flex-wrap:wrap; margin-top:18px;}
+  .locked-chip{
+    font-size:12.5px; padding:7px 14px; border-radius:100px;
+    border:1px solid rgba(250,248,243,0.22);
+    color:rgba(250,248,243,0.75);
+    display:flex; align-items:center; gap:6px;
+  }
+
+  /* ---------- MARKET ---------- */
+  .market{background:var(--sky); border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+  .market-grid{display:grid; grid-template-columns:0.9fr 1.1fr; gap:60px; align-items:center;}
+  @media (max-width:900px){ .market-grid{grid-template-columns:1fr; gap:40px;} }
+  .market h2{font-size:clamp(28px,3.4vw,40px); margin-bottom:16px; max-width:420px;}
+  .market > .wrap > .market-grid > div:first-child p{font-size:15.5px; color:var(--navy-70); max-width:420px;}
+  .funnel{display:flex; flex-direction:column; gap:12px;}
+  .funnel-row{
+    background:var(--white); border:1px solid var(--line); border-radius:12px;
+    padding:20px 24px; display:flex; justify-content:space-between; align-items:center;
+  }
+  .funnel-row .flabel{font-size:13px; color:var(--navy-45); letter-spacing:0.04em; text-transform:uppercase; font-weight:600;}
+  .funnel-row .fdesc{font-size:13.5px; color:var(--navy-70); margin-top:4px;}
+  .funnel-row .fnum{font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:22px; color:var(--teal-dark); white-space:nowrap; margin-left:20px;}
+  .funnel-row.tam{border-color:var(--teal); background:#F3FBF9;}
+
+  /* ---------- UNIT ECON ---------- */
+  .econ-head{max-width:640px; margin-bottom:48px;}
+  .econ-head h2{font-size:clamp(28px,3.4vw,40px); margin-bottom:14px;}
+  .econ-head p{font-size:16px; color:var(--navy-70);}
+  .econ-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:16px; overflow:hidden;}
+  @media (max-width:760px){ .econ-grid{grid-template-columns:repeat(2,1fr);} }
+  .econ-cell{background:var(--white); padding:32px 24px;}
+  .econ-cell .val{font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:28px; color:var(--navy); margin-bottom:6px;}
+  .econ-cell .lbl{font-size:12.5px; color:var(--navy-45); letter-spacing:0.02em;}
+
+  /* ---------- TRACTION ---------- */
+  .traction{background:var(--white); border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+  .traction-head{max-width:640px; margin-bottom:48px;}
+  .traction-head h2{font-size:clamp(28px,3.4vw,40px); margin-bottom:14px;}
+  .traction-head p{font-size:16px; color:var(--navy-70);}
+  .trail{display:flex; gap:0; position:relative; flex-wrap:wrap;}
+  .trail-item{flex:1; min-width:180px; padding:0 20px 0 0; position:relative;}
+  .trail-item:not(:last-child)::after{
+    content:""; position:absolute; top:9px; right:-2px; width:100%; height:1px; background:var(--line);
+  }
+  @media (max-width:800px){ .trail{flex-direction:column; gap:26px;} .trail-item:not(:last-child)::after{display:none;} }
+  .dot{width:9px; height:9px; border-radius:50%; background:var(--line); margin-bottom:16px; position:relative; z-index:1;}
+  .trail-item.done .dot{background:var(--teal);}
+  .trail-item .tlabel{font-size:11.5px; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:var(--navy-45); margin-bottom:8px;}
+  .trail-item h4{font-size:15.5px; margin-bottom:6px;}
+  .trail-item p{font-size:13px; color:var(--navy-70);}
+
+  /* ---------- CONTACT ---------- */
+  .contact{background:var(--navy); color:var(--sand);}
+  .contact-grid{display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start;}
+  @media (max-width:900px){ .contact-grid{grid-template-columns:1fr; gap:40px;} }
+  .contact h2{color:var(--sand); font-size:clamp(28px,3.6vw,42px); margin-bottom:18px;}
+  .contact .eyebrow{color:var(--gold);}
+  .contact p.lede{color:rgba(250,248,243,0.65); font-size:16px; max-width:420px; margin-bottom:0;}
+  .contact-note{font-size:13px; color:rgba(250,248,243,0.45); margin-top:28px;}
+
+  form{display:flex; flex-direction:column; gap:14px;}
+  .field{display:flex; flex-direction:column; gap:6px;}
+  .field label{font-size:12.5px; font-weight:600; letter-spacing:0.04em; color:rgba(250,248,243,0.6);}
+  .field input, .field select, .field textarea{
+    background:rgba(250,248,243,0.06);
+    border:1px solid rgba(250,248,243,0.18);
+    border-radius:10px;
+    padding:13px 16px;
+    color:var(--sand);
+    font-family:'Inter',sans-serif;
+    font-size:14.5px;
+    outline:none;
+    transition:border-color .2s, background .2s;
+  }
+  .field input::placeholder, .field textarea::placeholder{color:rgba(250,248,243,0.32);}
+  .field input:focus, .field select:focus, .field textarea:focus{
+    border-color:var(--teal); background:rgba(250,248,243,0.1);
+  }
+  .field select option{color:#0B1F2B;}
+  .row2{display:grid; grid-template-columns:1fr 1fr; gap:14px;}
+  @media (max-width:520px){ .row2{grid-template-columns:1fr;} }
+  .submit-btn{
+    margin-top:6px;
+    background:var(--teal);
+    color:#fff;
+    border:none;
+    padding:16px 28px;
+    border-radius:100px;
+    font-family:'Inter',sans-serif;
+    font-weight:600;
+    font-size:15px;
+    cursor:pointer;
+    transition:background .2s, transform .2s;
+  }
+  .submit-btn:hover{background:var(--teal-dark); transform:translateY(-2px);}
+  .submit-btn:disabled{opacity:0.6; cursor:default; transform:none;}
+  .form-msg{font-size:14px; margin-top:10px; display:none;}
+  .form-msg.show{display:block;}
+  .form-msg.ok{color:#7EE0C7;}
+  .form-msg.err{color:#E89A9A;}
+
+  /* ---------- FOOTER ---------- */
+  footer{padding:36px 0; background:var(--sand-2);}
+  .footer-inner{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px; font-size:13px; color:var(--navy-45);}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner wrap" style="padding-left:0; padding-right:0;">
+    <div class="brand"><span class="mark"></span>ZILAL</div>
+    <div class="navlinks">
+      <a href="#problem">Problem</a>
+      <a href="#solution">Solution</a>
+      <a href="#market">Market</a>
+      <a href="#traction">Traction</a>
+    </div>
+    <a href="#contact" class="nav-cta">Request the Deck</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow">AI Solar Smart Parking · Dubai, UAE</div>
+        <h1>Every parking lot in Dubai is an <em>idle asset.</em><br>We turn it on.</h1>
+        <p class="lede">Zilal (ظل — "shade") converts underused parking lots into solar-powered, AI-managed infrastructure — generating clean energy, smart parking revenue, and EV charging income from a single site.</p>
+        <div class="btn-row">
+          <a href="#contact" class="btn btn-primary">Request the Deck →</a>
+          <a href="#solution" class="btn btn-ghost">See how it works</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><div class="num">4–6</div><div class="lbl">Revenue streams<br>per asset</div></div>
+          <div class="stat"><div class="num">~3 yrs</div><div class="lbl">Typical<br>payback period</div></div>
+          <div class="stat"><div class="num">20–25 yrs</div><div class="lbl">Infrastructure<br>lifespan</div></div>
+        </div>
+      </div>
+      <div class="skyline-box">
+        <svg class="skyline-svg" viewBox="0 0 520 400" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#FFF9EC"/>
+              <stop offset="100%" stop-color="#EAF2F1"/>
+            </linearGradient>
+            <linearGradient id="sunGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#F3C77A"/>
+              <stop offset="100%" stop-color="#D4A24C"/>
+            </linearGradient>
+          </defs>
+          <rect width="520" height="400" fill="url(#skyGrad)"/>
+          <circle cx="430" cy="70" r="34" fill="url(#sunGrad)" opacity="0.9"/>
+          <!-- skyline silhouette -->
+          <g fill="#0B1F2B" opacity="0.13">
+            <rect x="20" y="180" width="18" height="120"/>
+            <rect x="46" y="140" width="14" height="160"/>
+            <rect x="68" y="200" width="22" height="100"/>
+            <polygon points="100,300 100,110 108,80 116,110 116,300"/>
+            <rect x="128" y="160" width="16" height="140"/>
+            <rect x="150" y="220" width="26" height="80"/>
+            <rect x="420" y="190" width="16" height="110"/>
+            <rect x="444" y="150" width="20" height="150"/>
+            <rect x="470" y="210" width="16" height="90"/>
+          </g>
+          <!-- ground -->
+          <rect x="0" y="300" width="520" height="100" fill="#F1EEE5"/>
+          <!-- solar canopy structure -->
+          <g>
+            <line x1="130" y1="256" x2="130" y2="300" stroke="#0F9B8E" stroke-width="5"/>
+            <line x1="390" y1="256" x2="390" y2="300" stroke="#0F9B8E" stroke-width="5"/>
+            <rect x="118" y="238" width="284" height="16" rx="3" fill="#0F9B8E"/>
+            <g fill="#0A6E64" opacity="0.85">
+              <rect x="126" y="242" width="30" height="8" rx="1"/>
+              <rect x="160" y="242" width="30" height="8" rx="1"/>
+              <rect x="194" y="242" width="30" height="8" rx="1"/>
+              <rect x="228" y="242" width="30" height="8" rx="1"/>
+              <rect x="262" y="242" width="30" height="8" rx="1"/>
+              <rect x="296" y="242" width="30" height="8" rx="1"/>
+              <rect x="330" y="242" width="30" height="8" rx="1"/>
+              <rect x="364" y="242" width="30" height="8" rx="1"/>
+            </g>
+          </g>
+          <!-- animated shade -->
+          <polygon id="shade" points="118,300 402,300 402,300 118,300" fill="#0B1F2B" opacity="0.10">
+            <animate attributeName="points"
+              values="
+                118,300 402,300 460,340 60,340;
+                118,300 402,300 380,344 138,344;
+                118,300 402,300 460,340 60,340"
+              dur="7s" repeatCount="indefinite"/>
+          </polygon>
+          <!-- cars under shade -->
+          <g fill="#0B1F2B" opacity="0.55">
+            <rect x="150" y="292" width="34" height="14" rx="4"/>
+            <rect x="200" y="292" width="34" height="14" rx="4"/>
+            <rect x="250" y="292" width="34" height="14" rx="4"/>
+            <rect x="300" y="292" width="34" height="14" rx="4"/>
+            <rect x="350" y="292" width="34" height="14" rx="4"/>
+          </g>
+          <!-- ev charger -->
+          <g>
+            <rect x="240" y="270" width="7" height="22" rx="1.5" fill="#D4A24C"/>
+            <rect x="236" y="264" width="15" height="8" rx="2" fill="#D4A24C"/>
+          </g>
+        </svg>
+        <div class="shade-caption">
+          <span>Live concept — 300-spot lot</span>
+          <span><b>Shade</b> is the product.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- PROBLEM -->
+<section class="problem" id="problem">
+  <div class="wrap">
+    <div class="problem-grid">
+      <div>
+        <div class="eyebrow">The Problem</div>
+        <h2>Dubai's parking lots sit there and do nothing.</h2>
+        <p style="color:var(--navy-70); font-size:15.5px; max-width:400px;">Parking is one of the largest unmonetized land uses in the city — and the gap is getting worse as EV adoption and summer heat both climb.</p>
+      </div>
+      <ul class="problem-list">
+        <li>
+          <span class="problem-num">01</span>
+          <div><h3>Zero-value real estate</h3><p>Parking lots occupy prime land and generate no return beyond a flat hourly fee, if that.</p></div>
+        </li>
+        <li>
+          <span class="problem-num">02</span>
+          <div><h3>Extreme heat kills utilization</h3><p>Unshaded lots become unusable for months of the year, pushing drivers away and depressing occupancy.</p></div>
+        </li>
+        <li>
+          <span class="problem-num">03</span>
+          <div><h3>EV charging infrastructure is lacking</h3><p>Dubai's EV fleet is growing fast, but public charging supply hasn't kept pace — leaving demand unmet at the exact locations where cars already sit idle.</p></div>
+        </li>
+        <li>
+          <span class="problem-num">04</span>
+          <div><h3>Static pricing, no tools</h3><p>Landowners have no way to price dynamically or extract more revenue per square meter from an asset they already own.</p></div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUTION -->
+<section id="solution">
+  <div class="wrap">
+    <div class="solution-head">
+      <div class="eyebrow">The Solution</div>
+      <h2>One physical asset. Several income streams.</h2>
+      <p>Zilal layers solar generation, AI-managed parking, and EV charging onto existing lots — turning a static asset into infrastructure that pays for itself in roughly three years.</p>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <div class="ic">☀️</div>
+        <h3>Solar Canopy Systems</h3>
+        <p>Elevated solar canopies generate clean energy while providing permanent shade for vehicles and pedestrians below.</p>
+      </div>
+      <div class="card">
+        <div class="ic">🅿️</div>
+        <h3>AI-Powered Smart Parking</h3>
+        <p>Dynamic pricing and real-time occupancy detection maximize utilization and revenue per spot, automatically.</p>
+      </div>
+      <div class="card">
+        <div class="ic">🔌</div>
+        <h3>EV Charging Hubs</h3>
+        <p>Integrated charging infrastructure captures growing EV demand right where cars already park for hours at a time.</p>
+      </div>
+    </div>
+
+    <div class="locked-wrap">
+      <div>
+        <div class="locked-tag">🔒 Under NDA</div>
+        <h3>Additional revenue layers, not shown here.</h3>
+        <p>Zilal's full model includes further monetization streams built into the same physical footprint — disclosed to verified investors as part of the deck.</p>
+        <div class="locked-chip-row">
+          <span class="locked-chip">🔒 Energy Resale</span>
+          <span class="locked-chip">🔒 Advertising &amp; Data</span>
+          <span class="locked-chip">🔒 + additional layers</span>
+        </div>
+      </div>
+      <a href="#contact" class="btn btn-primary" style="white-space:nowrap;">Request Full Model →</a>
+    </div>
+  </div>
+</section>
+
+<!-- MARKET -->
+<section class="market" id="market">
+  <div class="wrap">
+    <div class="market-grid">
+      <div>
+        <div class="eyebrow">Market Opportunity</div>
+        <h2>A large, underbuilt market — right where we operate.</h2>
+        <p>The UAE has an estimated 8–10M parking spaces. Zilal is focused first on the commercial lots of Dubai and Abu Dhabi, where solar carports are already a $1.2B proven category.</p>
+      </div>
+      <div class="funnel">
+        <div class="funnel-row tam">
+          <div><div class="flabel">Total Addressable Market</div><div class="fdesc">~400,000 targetable UAE parking spaces</div></div>
+          <div class="fnum">$240M–$400M</div>
+        </div>
+        <div class="funnel-row">
+          <div><div class="flabel">Serviceable Available Market</div><div class="fdesc">Dubai + Abu Dhabi commercial lots, ~100,000 spaces</div></div>
+          <div class="fnum">$60M–$100M</div>
+        </div>
+        <div class="funnel-row">
+          <div><div class="flabel">Serviceable Obtainable Market</div><div class="fdesc">20 locations × 300 spots, first 3–5 years</div></div>
+          <div class="fnum">$5M–$7M</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- UNIT ECONOMICS -->
+<section id="economics">
+  <div class="wrap">
+    <div class="econ-head">
+      <div class="eyebrow">Unit Economics</div>
+      <h2>Strong fundamentals on a single 300-spot lot.</h2>
+      <p>Every deployment is sized to pay back capital in roughly three years, then run for two decades of high-margin recurring revenue.</p>
+    </div>
+    <div class="econ-grid">
+      <div class="econ-cell"><div class="val">$250K–$300K</div><div class="lbl">ANNUAL REVENUE</div></div>
+      <div class="econ-cell"><div class="val">$600K–$800K</div><div class="lbl">CAPEX</div></div>
+      <div class="econ-cell"><div class="val">~3 Years</div><div class="lbl">PAYBACK PERIOD</div></div>
+      <div class="econ-cell"><div class="val">20–25 Years</div><div class="lbl">INFRASTRUCTURE LIFESPAN</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- TRACTION -->
+<section class="traction" id="traction">
+  <div class="wrap">
+    <div class="traction-head">
+      <div class="eyebrow">Traction &amp; Milestones</div>
+      <h2>Building momentum with secured partnerships.</h2>
+      <p>Two landowner LOIs signed, with a pipeline of target sites across Dubai's highest-density parking corridors.</p>
+    </div>
+    <div class="trail">
+      <div class="trail-item done">
+        <div class="dot"></div>
+        <div class="tlabel">Current Status</div>
+        <h4>2 LOIs secured</h4>
+        <p>Signed with landowners, ahead of first deployment.</p>
+      </div>
+      <div class="trail-item done">
+        <div class="dot"></div>
+        <div class="tlabel">Target</div>
+        <h4>Al Quoz &amp; Dubai Silicon Oasis</h4>
+        <p>Industrial and commercial sites identified for pilot deployment.</p>
+      </div>
+      <div class="trail-item">
+        <div class="dot"></div>
+        <div class="tlabel">Target</div>
+        <h4>JVC / JLT outskirts</h4>
+        <p>High parking-density residential and mixed-use areas.</p>
+      </div>
+      <div class="trail-item">
+        <div class="dot"></div>
+        <div class="tlabel">Next</div>
+        <h4>First pilot deployment</h4>
+        <p>100–300 spots live, proving unit economics on the ground.</p>
+      </div>
+      <div class="trail-item">
+        <div class="dot"></div>
+        <div class="tlabel">Scale</div>
+        <h4>Multi-location expansion</h4>
+        <p>Partnership growth and platform launch across the UAE.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="contact-grid">
+      <div>
+        <div class="eyebrow">Get the Deck</div>
+        <h2>Want the full investor deck?</h2>
+        <p class="lede">Leave your details and we'll send over the complete deck — including the additional revenue layers and full financial model.</p>
+        <div class="contact-note">All submissions treated confidentially. We typically respond within 48 hours.</div>
+      </div>
+
+      <form id="deckForm" action="https://formsubmit.co/ajax/niku.rounak5@gmail.com" method="POST">
+        <input type="hidden" name="_subject" value="Zilal — Deck Request">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_template" value="table">
+        <div class="row2">
+          <div class="field">
+            <label for="name">Full name</label>
+            <input type="text" id="name" name="Name" placeholder="Jane Doe" required>
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="Email" placeholder="jane@fund.com" required>
+          </div>
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label for="org">Company / Fund</label>
+            <input type="text" id="org" name="Company" placeholder="Optional">
+          </div>
+          <div class="field">
+            <label for="interest">I'm interested as a</label>
+            <select id="interest" name="Interest">
+              <option value="Investor">Investor</option>
+              <option value="Landowner / Partner">Landowner / Partner</option>
+              <option value="Strategic Partner">Strategic Partner</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="msg">Message (optional)</label>
+          <textarea id="msg" name="Message" rows="3" placeholder="Anything you'd like us to know"></textarea>
+        </div>
+        <button type="submit" class="submit-btn" id="submitBtn">Request the Deck →</button>
+        <div class="form-msg ok" id="msgOk">✓ Received — we'll be in touch within 48 hours.</div>
+        <div class="form-msg err" id="msgErr">Something went wrong — please email us directly instead.</div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap footer-inner">
+    <span>Zilal — AI Solar Smart Parking Infrastructure · Dubai, UAE</span>
+    <span>© 2026 Zilal. All rights reserved.</span>
+  </div>
+</footer>
+
+<script>
+  const form = document.getElementById('deckForm');
+  const btn = document.getElementById('submitBtn');
+  const ok = document.getElementById('msgOk');
+  const err = document.getElementById('msgErr');
+
+  form.addEventListener('submit', async function(e){
+    e.preventDefault();
+    ok.classList.remove('show');
+    err.classList.remove('show');
+    btn.disabled = true;
+    btn.textContent = 'Sending…';
+    try{
+      const res = await fetch(form.action, {
+        method: 'POST',
+        headers: { 'Accept': 'application/json' },
+        body: new FormData(form)
+      });
+      if(res.ok){
+        ok.classList.add('show');
+        form.reset();
+        btn.textContent = 'Request the Deck →';
+      } else {
+        throw new Error('bad response');
+      }
+    } catch(ex){
+      err.classList.add('show');
+      btn.textContent = 'Request the Deck →';
+    } finally {
+      btn.disabled = false;
+    }
+  });
+</script>
+
+</body>
+</html>
